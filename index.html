@@ -2,235 +2,327 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FPL Team Cup</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FPL Team Cup</title>
 
-    body {
-      margin: 0;
-      padding: 30px 16px;
-      background: #101827;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    .container {
-      max-width: 650px;
-      margin: auto;
-    }
+body {
+  margin: 0;
+  padding: 25px 15px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-    h1 {
-      color: #36e6a0;
-      font-size: 34px;
-      margin-bottom: 8px;
-    }
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
 
-    .subtitle {
-      color: #aab6c8;
-      margin-bottom: 30px;
-    }
+h1 {
+  text-align: center;
+  color: #39e6a5;
+  margin-bottom: 8px;
+}
 
-    .panel {
-      background: #1d2a3d;
-      padding: 24px;
-      border-radius: 16px;
-      margin-bottom: 20px;
-    }
+.subtitle {
+  text-align: center;
+  color: #aab7c8;
+  margin-bottom: 30px;
+}
 
-    input {
-      width: 100%;
-      padding: 13px;
-      margin: 8px 0 16px;
-      border: 0;
-      border-radius: 8px;
-      font-size: 16px;
-    }
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
 
-    label {
-      display: block;
-      text-align: left;
-      color: #d8e2ef;
-      font-size: 14px;
-    }
+select, button {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+}
 
-    button {
-      width: 100%;
-      padding: 14px;
-      background: #36e6a0;
-      color: #101827;
-      border: 0;
-      border-radius: 8px;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+select {
+  background: #253449;
+  color: white;
+}
 
-    button:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
+button {
+  background: #39e6a5;
+  color: #101827;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    .score {
-      font-size: 54px;
-      font-weight: bold;
-      color: #36e6a0;
-      margin: 12px 0;
-    }
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
 
-    .manager {
-      display: flex;
-      justify-content: space-between;
-      padding: 14px 0;
-      border-bottom: 1px solid #39475b;
-      gap: 12px;
-    }
+.team {
+  background: #1c293b;
+  border: 1px solid #35445a;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  padding: 18px;
+}
 
-    .manager:last-child {
-      border-bottom: 0;
-    }
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
 
-    .muted {
-      color: #aab6c8;
-      font-size: 13px;
-    }
+.team-header h2 {
+  margin: 0;
+  color: #39e6a5;
+  font-size: 21px;
+}
 
-    #message {
-      margin-top: 16px;
-      color: #ffd27a;
-      overflow-wrap: anywhere;
-    }
+.rank {
+  background: #35445a;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+}
 
-    .hidden {
-      display: none;
-    }
-  </style>
+.manager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid #35445a;
+}
+
+.manager-name {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.manager-points {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.team-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid #39e6a5;
+  padding-top: 14px;
+  margin-top: 8px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.cumulative {
+  color: #39e6a5;
+  text-align: right;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+#status {
+  text-align: center;
+  color: #aab7c8;
+  margin: 20px 0;
+}
+
+.error {
+  color: #ff8585;
+}
+
+.footer {
+  text-align: center;
+  color: #77869b;
+  margin-top: 30px;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  body { padding: 18px 10px; }
+  .team { padding: 14px; }
+  .team-header h2 { font-size: 18px; }
+  .controls { flex-wrap: wrap; }
+}
+</style>
 </head>
 
 <body>
-  <div class="container">
-    <h1>FPL TEAM CUP</h1>
-    <p class="subtitle">Every manager counts. Every point matters.</p>
+<div class="container">
 
-    <div class="panel">
-      <h2>Team A</h2>
-      <p class="muted">Two managers • Combined Gameweek score</p>
+<h1>FPL TEAM CUP</h1>
+<p class="subtitle">The battle starts at Gameweek 14</p>
 
-      <label for="gameweek">Gameweek</label>
-      <input id="gameweek" type="number" min="1" max="38" value="15">
+<div class="controls">
+  <select id="gameweek">
+    <option value="14">Gameweek 14</option>
+    <option value="15">Gameweek 15</option>
+    <option value="16">Gameweek 16</option>
+    <option value="17">Gameweek 17</option>
+    <option value="18">Gameweek 18</option>
+    <option value="19">Gameweek 19</option>
+    <option value="20">Gameweek 20</option>
+    <option value="21">Gameweek 21</option>
+    <option value="22">Gameweek 22</option>
+    <option value="23">Gameweek 23</option>
+    <option value="24">Gameweek 24</option>
+    <option value="25">Gameweek 25</option>
+    <option value="26">Gameweek 26</option>
+    <option value="27">Gameweek 27</option>
+    <option value="28">Gameweek 28</option>
+    <option value="29">Gameweek 29</option>
+    <option value="30">Gameweek 30</option>
+    <option value="31">Gameweek 31</option>
+    <option value="32">Gameweek 32</option>
+    <option value="33">Gameweek 33</option>
+    <option value="34">Gameweek 34</option>
+    <option value="35">Gameweek 35</option>
+    <option value="36">Gameweek 36</option>
+    <option value="37">Gameweek 37</option>
+    <option value="38">Gameweek 38</option>
+  </select>
 
-      <button id="calculate" onclick="calculateScore()">
-        Calculate Team Score
-      </button>
+  <button id="calculateButton" onclick="loadScores()">
+    Calculate Scores
+  </button>
+</div>
 
-      <p id="message"></p>
-    </div>
+<div id="status">Loading scores...</div>
+<div id="leaderboard"></div>
 
-    <div class="panel hidden" id="results">
-      <p class="muted">TEAM A TOTAL</p>
-      <div class="score" id="total">0</div>
-      <p class="muted">Net points after transfer deductions</p>
+<p class="footer">
+  FPL Team Cup | Tournament points calculated from GW14
+</p>
 
-      <div class="manager">
-        <span>Manager 1</span>
-        <strong id="Rayhan">-</strong>
-      </div>
+</div>
 
-      <div class="manager">
-        <span>Manager 2</span>
-        <strong id="Ahmod">-</strong>
-      </div>
+<script>
+const teams = [
+  {
+    name: "Barcelona",
+    managers: [21032, 10450371]
+  },
+  {
+    name: "Madrid",
+    managers: [10979926, 4017070]
+  },
+  {
+    name: "Liverpool",
+    managers: [10874702, 4017515]
+  }
+];
 
-      <div class="manager">
-        <span>Combined gross points</span>
-        <strong id="gross">-</strong>
-      </div>
+async function getManager(id, gw) {
+  const response = await fetch(
+    `/api/fpl?id=${id}&gw=${gw}`
+  );
 
-      <div class="manager">
-        <span>Combined transfer deductions</span>
-        <strong id="deductions">-</strong>
-      </div>
-    </div>
-  </div>
+  const data = await response.json();
 
-  <script>
-    const managerIds = [21032, 10450371];
+  if (!response.ok) {
+    throw new Error(data.error || "Could not load manager.");
+  }
 
-    async function calculateScore() {
-      const gameweek = Number(
-        document.getElementById("gameweek").value
-      );
+  return data;
+}
 
-      const button = document.getElementById("calculate");
-      const message = document.getElementById("message");
-      const results = document.getElementById("results");
+async function loadScores() {
+  const gw = Number(document.getElementById("gameweek").value);
+  const status = document.getElementById("status");
+  const leaderboard = document.getElementById("leaderboard");
+  const button = document.getElementById("calculateButton");
 
-      if (!Number.isInteger(gameweek) ||
-          gameweek < 1 || gameweek > 38) {
-        message.textContent = "Please enter a gameweek between 1 and 38.";
-        results.classList.add("hidden");
-        return;
-      }
+  status.textContent = "Loading FPL scores...";
+  status.className = "";
+  leaderboard.innerHTML = "";
+  button.disabled = true;
 
-      button.disabled = true;
-      button.textContent = "Loading scores...";
-      message.textContent = "Fetching both managers' scores...";
-      results.classList.add("hidden");
-
-      try {
-        const scores = await Promise.all(
-          managerIds.map(async id => {
-            const response = await fetch(
-              `/api/fpl?id=${id}&gw=${gameweek}`
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-              throw new Error(
-                `Manager ${id}: ${data.error || "Score unavailable"}`
-              );
-            }
-
-            return data;
-          })
+  try {
+    const results = await Promise.all(
+      teams.map(async team => {
+        const managers = await Promise.all(
+          team.managers.map(id => getManager(id, gw))
         );
 
-        const total = scores.reduce(
-          (sum, manager) => sum + manager.points, 0
-        );
+        return {
+          name: team.name,
+          managers,
+          gameweekTotal: managers.reduce(
+            (sum, manager) => sum + manager.points, 0
+          ),
+          cumulativeTotal: managers.reduce(
+            (sum, manager) => sum + manager.cumulativePoints, 0
+          )
+        };
+      })
+    );
 
-        const gross = scores.reduce(
-          (sum, manager) => sum + manager.grossPoints, 0
-        );
+    results.sort(
+      (a, b) => b.cumulativeTotal - a.cumulativeTotal
+    );
 
-        const deductions = scores.reduce(
-          (sum, manager) => sum + manager.transferCost, 0
-        );
+    leaderboard.innerHTML = results.map((team, index) => `
+      <div class="team">
+        <div class="team-header">
+          <h2>${index + 1}. ${team.name}</h2>
+          <span class="rank">Rank ${index + 1}</span>
+        </div>
 
-        document.getElementById("total").textContent = total;
-        document.getElementById("manager1").textContent =
-          scores[0].points + " points";
-        document.getElementById("manager2").textContent =
-          scores[1].points + " points";
-        document.getElementById("gross").textContent = gross;
-        document.getElementById("deductions").textContent =
-          "-" + deductions;
+        ${team.managers.map(manager => `
+          <div class="manager">
+            <span class="manager-name">
+              ${escapeHTML(manager.managerName || "FPL Manager")}
+            </span>
+            <span class="manager-points">
+              ${manager.points} pts
+            </span>
+          </div>
+        `).join("")}
 
-        results.classList.remove("hidden");
-        message.textContent = `Gameweek ${gameweek} scores loaded successfully.`;
+        <div class="team-total">
+          <span>Team GW${gw} Total</span>
+          <span>${team.gameweekTotal} pts</span>
+        </div>
 
-      } catch (error) {
-        message.textContent = error.message;
-      } finally {
-        button.disabled = false;
-        button.textContent = "Calculate Team Score";
-      }
-    }
+        <div class="cumulative">
+          Cumulative Tournament Points:
+          <strong>${team.cumulativeTotal} pts</strong>
+        </div>
+      </div>
+    `).join("");
 
-    calculateScore();
-  </script>
+    status.textContent = `Standings updated for Gameweek ${gw}.`;
+
+  } catch (error) {
+    status.textContent = error.message;
+    status.className = "error";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+loadScores();
+</script>
+
 </body>
 </html>
