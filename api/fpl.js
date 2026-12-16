@@ -2,15 +2,14 @@
 export default async function handler(req, res) {
   const { id, gw } = req.query;
 
-  // Validate FPL ID and Gameweek
   if (
     !/^\d+$/.test(id || "") ||
     !/^\d+$/.test(gw || "") ||
-    Number(gw) < 1 ||
+    Number(gw) < 14 ||
     Number(gw) > 38
   ) {
     return res.status(400).json({
-      error: "Enter a valid FPL ID and gameweek (1-38)."
+      error: "Enter a valid FPL ID and gameweek (14-38)."
     });
   }
 
@@ -19,7 +18,6 @@ export default async function handler(req, res) {
   };
 
   try {
-    // Get manager history and profile together
     const [historyResponse, profileResponse] = await Promise.all([
       fetch(
         `https://fantasy.premierleague.com/api/entry/${id}/history/`,
@@ -42,9 +40,10 @@ export default async function handler(req, res) {
       profileResponse.json()
     ]);
 
-    // Find selected Gameweek
+    const selectedGW = Number(gw);
+
     const event = history.current?.find(
-      item => item.event === Number(gw)
+      item => item.event === selectedGW
     );
 
     if (!event) {
@@ -53,23 +52,24 @@ export default async function handler(req, res) {
       });
     }
 
-    // Return manager name and score
+    const tournamentEvents = history.current.filter(
+      item => item.event >= 14 && item.event <= selectedGW
+    );
+
+    const cumulativePoints = tournamentEvents.reduce(
+      (total, item) =>
+        total + item.points - (item.event_transfers_cost || 0),
+      0
+    );
+
     return res.status(200).json({
       managerId: Number(id),
-
-      // Automatically retrieved FPL team name
       managerName: profile.name,
-
-      gameweek: Number(gw),
-
-      // Net points after transfer deductions
+      gameweek: selectedGW,
       points: event.points - (event.event_transfers_cost || 0),
-
       grossPoints: event.points,
-
       transferCost: event.event_transfers_cost || 0,
-
-      totalPoints: event.total_points
+      cumulativePoints
     });
 
   } catch (error) {
