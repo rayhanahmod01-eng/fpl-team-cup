@@ -18,141 +18,106 @@ body {
 }
 
 .container {
-  max-width: 1000px;
+  max-width: 1250px;
   margin: auto;
 }
 
 h1 {
   text-align: center;
   color: #39e6a5;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .subtitle {
   text-align: center;
   color: #aab7c8;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
-.controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 25px;
-}
-
-select, button {
-  padding: 12px 16px;
-  border-radius: 8px;
-  border: none;
-  font-size: 15px;
-}
-
-select {
-  background: #253449;
-  color: white;
-}
-
-button {
-  background: #39e6a5;
-  color: #101827;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-.team {
+.table-wrap {
+  overflow-x: auto;
   background: #1c293b;
-  border: 1px solid #35445a;
   border-radius: 12px;
-  margin-bottom: 18px;
-  padding: 18px;
+  border: 1px solid #35445a;
 }
 
-.team-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: center;
 }
 
-.team-header h2 {
-  margin: 0;
+th {
+  background: #253449;
   color: #39e6a5;
-  font-size: 21px;
-}
-
-.rank {
-  background: #35445a;
-  padding: 7px 12px;
-  border-radius: 20px;
-  font-weight: bold;
-}
-
-.manager {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-top: 1px solid #35445a;
-}
-
-.manager-name {
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-
-.manager-points {
-  font-weight: bold;
+  padding: 15px 10px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
-.team-total {
-  display: flex;
-  justify-content: space-between;
-  border-top: 2px solid #39e6a5;
-  padding-top: 14px;
-  margin-top: 8px;
-  font-weight: bold;
-  font-size: 18px;
+td {
+  padding: 14px 10px;
+  border-top: 1px solid #35445a;
+  font-size: 14px;
 }
 
-.cumulative {
+.rank {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.team-name {
+  font-weight: bold;
   color: #39e6a5;
-  text-align: right;
-  margin-top: 12px;
-  font-size: 14px;
+  font-size: 16px;
+}
+
+.manager-name {
+  text-align: left;
+  font-weight: bold;
+  min-width: 135px;
+}
+
+.score {
+  font-weight: bold;
+}
+
+.gw-total {
+  color: #39e6a5;
+  font-weight: bold;
+}
+
+.team-total {
+  color: #39e6a5;
+  font-size: 20px;
+  font-weight: bold;
+  background: #253449;
+}
+
+.team-start td {
+  border-top: 3px solid #35445a;
 }
 
 #status {
   text-align: center;
-  color: #aab7c8;
   margin: 20px 0;
+  color: #aab7c8;
 }
 
 .error {
-  color: #ff8585;
+  color: #ff8585 !important;
 }
 
 .footer {
   text-align: center;
   color: #77869b;
-  margin-top: 30px;
+  margin-top: 25px;
   font-size: 13px;
 }
 
-@media (max-width: 500px) {
-  body { padding: 18px 10px; }
-  .team { padding: 14px; }
-  .team-header h2 { font-size: 18px; }
-  .controls { flex-wrap: wrap; }
+@media (max-width: 600px) {
+  body { padding: 18px 8px; }
 }
 </style>
 </head>
@@ -161,52 +126,38 @@ button:disabled {
 <div class="container">
 
 <h1>FPL TEAM CUP</h1>
-<p class="subtitle">The battle starts at Gameweek 14</p>
+<p class="subtitle">Tournament Gameweeks 14–17</p>
 
-<div class="controls">
-  <select id="gameweek">
-    <option value="14">Gameweek 14</option>
-    <option value="15">Gameweek 15</option>
-    <option value="16">Gameweek 16</option>
-    <option value="17">Gameweek 17</option>
-    <option value="18">Gameweek 18</option>
-    <option value="19">Gameweek 19</option>
-    <option value="20">Gameweek 20</option>
-    <option value="21">Gameweek 21</option>
-    <option value="22">Gameweek 22</option>
-    <option value="23">Gameweek 23</option>
-    <option value="24">Gameweek 24</option>
-    <option value="25">Gameweek 25</option>
-    <option value="26">Gameweek 26</option>
-    <option value="27">Gameweek 27</option>
-    <option value="28">Gameweek 28</option>
-    <option value="29">Gameweek 29</option>
-    <option value="30">Gameweek 30</option>
-    <option value="31">Gameweek 31</option>
-    <option value="32">Gameweek 32</option>
-    <option value="33">Gameweek 33</option>
-    <option value="34">Gameweek 34</option>
-    <option value="35">Gameweek 35</option>
-    <option value="36">Gameweek 36</option>
-    <option value="37">Gameweek 37</option>
-    <option value="38">Gameweek 38</option>
-  </select>
+<div id="status">Loading tournament standings...</div>
 
-  <button id="calculateButton" onclick="loadScores()">
-    Calculate Scores
-  </button>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th>Rank</th>
+  <th>Team</th>
+  <th>Manager Name</th>
+  <th>GW14</th>
+  <th>GW15</th>
+  <th>GW16</th>
+  <th>GW17</th>
+  <th>GW Points</th>
+  <th>Total Points (Team)</th>
+</tr>
+</thead>
+<tbody id="leaderboard"></tbody>
+</table>
 </div>
 
-<div id="status">Loading scores...</div>
-<div id="leaderboard"></div>
-
 <p class="footer">
-  FPL Team Cup | Tournament points calculated from GW14
+  FPL Team Cup | All points include transfer deductions
 </p>
 
 </div>
 
 <script>
+const gameweeks = [14, 15, 16, 17];
+
 const teams = [
   {
     name: "Barcelona",
@@ -230,84 +181,118 @@ async function getManager(id, gw) {
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.error || "Could not load manager.");
+    throw new Error(data.error || "FPL data unavailable");
   }
 
   return data;
 }
 
-async function loadScores() {
-  const gw = Number(document.getElementById("gameweek").value);
+async function getManagerTournament(id) {
+  const scores = await Promise.all(
+    gameweeks.map(async gw => {
+      try {
+        return await getManager(id, gw);
+      } catch (error) {
+        return {
+          gameweek: gw,
+          points: 0,
+          managerName: null,
+          unavailable: true
+        };
+      }
+    })
+  );
+
+  const managerName =
+    scores.find(score => score.managerName)?.managerName
+    || "FPL Manager";
+
+  const total = scores.reduce(
+    (sum, score) => sum + score.points,
+    0
+  );
+
+  return {
+    id,
+    managerName,
+    scores,
+    total
+  };
+}
+
+async function loadLeaderboard() {
   const status = document.getElementById("status");
   const leaderboard = document.getElementById("leaderboard");
-  const button = document.getElementById("calculateButton");
 
-  status.textContent = "Loading FPL scores...";
+  status.textContent = "Loading all manager scores...";
   status.className = "";
   leaderboard.innerHTML = "";
-  button.disabled = true;
 
   try {
     const results = await Promise.all(
       teams.map(async team => {
         const managers = await Promise.all(
-          team.managers.map(id => getManager(id, gw))
+          team.managers.map(id => getManagerTournament(id))
         );
 
         return {
           name: team.name,
           managers,
-          gameweekTotal: managers.reduce(
-            (sum, manager) => sum + manager.points, 0
-          ),
-          cumulativeTotal: managers.reduce(
-            (sum, manager) => sum + manager.cumulativePoints, 0
+          total: managers.reduce(
+            (sum, manager) => sum + manager.total,
+            0
           )
         };
       })
     );
 
-    results.sort(
-      (a, b) => b.cumulativeTotal - a.cumulativeTotal
-    );
+    results.sort((a, b) => b.total - a.total);
 
-    leaderboard.innerHTML = results.map((team, index) => `
-      <div class="team">
-        <div class="team-header">
-          <h2>${index + 1}. ${team.name}</h2>
-          <span class="rank">Rank ${index + 1}</span>
-        </div>
+    leaderboard.innerHTML = results.map((team, index) => {
+      return team.managers.map((manager, managerIndex) => {
+        const firstRow = managerIndex === 0;
 
-        ${team.managers.map(manager => `
-          <div class="manager">
-            <span class="manager-name">
-              ${escapeHTML(manager.managerName || "FPL Manager")}
-            </span>
-            <span class="manager-points">
-              ${manager.points} pts
-            </span>
-          </div>
-        `).join("")}
+        return `
+          <tr class="${firstRow ? "team-start" : ""}">
+            ${firstRow ? `
+              <td rowspan="2" class="rank">
+                ${index + 1}
+              </td>
+              <td rowspan="2" class="team-name">
+                ${escapeHTML(team.name)}
+              </td>
+            ` : ""}
 
-        <div class="team-total">
-          <span>Team GW${gw} Total</span>
-          <span>${team.gameweekTotal} pts</span>
-        </div>
+            <td class="manager-name">
+              ${escapeHTML(manager.managerName)}
+            </td>
 
-        <div class="cumulative">
-          Cumulative Tournament Points:
-          <strong>${team.cumulativeTotal} pts</strong>
-        </div>
-      </div>
-    `).join("");
+            ${manager.scores.map(score => `
+              <td class="score">
+                ${score.unavailable ? "—" : score.points}
+              </td>
+            `).join("")}
 
-    status.textContent = `Standings updated for Gameweek ${gw}.`;
+            <td class="gw-total">
+              ${manager.total}
+            </td>
+
+            ${firstRow ? `
+              <td rowspan="2" class="team-total">
+                ${team.total}
+              </td>
+            ` : ""}
+          </tr>
+        `;
+      }).join("");
+    }).join("");
+
+    status.textContent =
+      "Tournament standings updated successfully.";
 
   } catch (error) {
     status.textContent = error.message;
     status.className = "error";
-  } finally {
-    button.disabled = false;
   }
 }
 
@@ -321,7 +306,7 @@ function escapeHTML(value) {
   })[character]);
 }
 
-loadScores();
+loadLeaderboard();
 </script>
 
 </body>
