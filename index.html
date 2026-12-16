@@ -7,72 +7,230 @@
   <title>FPL Team Cup</title>
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
+      padding: 30px 16px;
       background: #101827;
       color: white;
-    }
-    header {
-      background: #182438;
-      padding: 24px;
+      font-family: Arial, sans-serif;
       text-align: center;
-      border-bottom: 2px solid #00e68a;
     }
-    header h1 { color: #00e68a; margin: 0; }
-    main {
-      max-width: 900px;
-      margin: 35px auto;
-      padding: 20px;
+
+    .container {
+      max-width: 650px;
+      margin: auto;
     }
+
+    h1 {
+      color: #36e6a0;
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #aab6c8;
+      margin-bottom: 30px;
+    }
+
     .panel {
-      background: #1c2a40;
+      background: #1d2a3d;
       padding: 24px;
-      border-radius: 14px;
+      border-radius: 16px;
       margin-bottom: 20px;
     }
-    h2 { color: #00e68a; }
-    .team {
+
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 16px;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      color: #d8e2ef;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #36e6a0;
+      color: #101827;
+      border: 0;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .score {
+      font-size: 54px;
+      font-weight: bold;
+      color: #36e6a0;
+      margin: 12px 0;
+    }
+
+    .manager {
       display: flex;
       justify-content: space-between;
-      padding: 15px;
-      border-bottom: 1px solid #39465b;
+      padding: 14px 0;
+      border-bottom: 1px solid #39475b;
+      gap: 12px;
     }
-    .points { color: #00e68a; font-weight: bold; }
-    footer { text-align: center; color: #9ba9bb; padding: 25px; }
+
+    .manager:last-child {
+      border-bottom: 0;
+    }
+
+    .muted {
+      color: #aab6c8;
+      font-size: 13px;
+    }
+
+    #message {
+      margin-top: 16px;
+      color: #ffd27a;
+      overflow-wrap: anywhere;
+    }
+
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <h1>⚽ FPL TEAM CUP</h1>
-    <p>Fantasy Premier League Tournament 2026/27</p>
-  </header>
+  <div class="container">
+    <h1>FPL TEAM CUP</h1>
+    <p class="subtitle">Every manager counts. Every point matters.</p>
 
-  <main>
-    <section class="panel">
-      <h2>🏆 Tournament Dashboard</h2>
-      <p>Welcome to the FPL Team Cup!</p>
-      <p>16 Teams · 3 Managers per Team</p>
-      <p>Automatic FPL scoring coming soon.</p>
-    </section>
+    <div class="panel">
+      <h2>Team A</h2>
+      <p class="muted">Two managers • Combined Gameweek score</p>
 
-    <section class="panel">
-      <h2>Leaderboard</h2>
-      <div class="team">
-        <span>Team A</span>
-        <span class="points">-- points</span>
-      </div>
-      <div class="team">
-        <span>Team B</span>
-        <span class="points">-- points</span>
-      </div>
-      <div class="team">
-        <span>Team C</span>
-        <span class="points">-- points</span>
-      </div>
-    </section>
-  </main>
+      <label for="gameweek">Gameweek</label>
+      <input id="gameweek" type="number" min="1" max="38" value="15">
 
-  <footer>FPL Team Cup · 2026/27</footer>
+      <button id="calculate" onclick="calculateScore()">
+        Calculate Team Score
+      </button>
+
+      <p id="message"></p>
+    </div>
+
+    <div class="panel hidden" id="results">
+      <p class="muted">TEAM A TOTAL</p>
+      <div class="score" id="total">0</div>
+      <p class="muted">Net points after transfer deductions</p>
+
+      <div class="manager">
+        <span>Manager 1</span>
+        <strong id="manager1">-</strong>
+      </div>
+
+      <div class="manager">
+        <span>Manager 2</span>
+        <strong id="manager2">-</strong>
+      </div>
+
+      <div class="manager">
+        <span>Combined gross points</span>
+        <strong id="gross">-</strong>
+      </div>
+
+      <div class="manager">
+        <span>Combined transfer deductions</span>
+        <strong id="deductions">-</strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const managerIds = [21032, 10450371];
+
+    async function calculateScore() {
+      const gameweek = Number(
+        document.getElementById("gameweek").value
+      );
+
+      const button = document.getElementById("calculate");
+      const message = document.getElementById("message");
+      const results = document.getElementById("results");
+
+      if (!Number.isInteger(gameweek) ||
+          gameweek < 1 || gameweek > 38) {
+        message.textContent = "Please enter a gameweek between 1 and 38.";
+        results.classList.add("hidden");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Loading scores...";
+      message.textContent = "Fetching both managers' scores...";
+      results.classList.add("hidden");
+
+      try {
+        const scores = await Promise.all(
+          managerIds.map(async id => {
+            const response = await fetch(
+              `/api/fpl?id=${id}&gw=${gameweek}`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(
+                `Manager ${id}: ${data.error || "Score unavailable"}`
+              );
+            }
+
+            return data;
+          })
+        );
+
+        const total = scores.reduce(
+          (sum, manager) => sum + manager.points, 0
+        );
+
+        const gross = scores.reduce(
+          (sum, manager) => sum + manager.grossPoints, 0
+        );
+
+        const deductions = scores.reduce(
+          (sum, manager) => sum + manager.transferCost, 0
+        );
+
+        document.getElementById("total").textContent = total;
+        document.getElementById("manager1").textContent =
+          scores[0].points + " points";
+        document.getElementById("manager2").textContent =
+          scores[1].points + " points";
+        document.getElementById("gross").textContent = gross;
+        document.getElementById("deductions").textContent =
+          "-" + deductions;
+
+        results.classList.remove("hidden");
+        message.textContent = `Gameweek ${gameweek} scores loaded successfully.`;
+
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Calculate Team Score";
+      }
+    }
+
+    calculateScore();
+  </script>
 </body>
 </html>
